@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="css/indexsheet.css">
+  <link rel="stylesheet" href="css/headersheet.css">
+  <link rel="stylesheet" href="css/settingssheet.css">
+  <link rel="stylesheet" href="css/filebox.css">
+  <link rel="stylesheet" href="css/helpbutton.css">
+
+
+  <title>ESP Flasher WEB</title>
+</head>
+<body>
+
+
+  <div class="header">
+  <div class="logo">
+  <img src="image/amc_tech_logo.svg" alt="Firm Logo">
+  </div>
+  <div class="sitename">ESP Flasher WEB</div>
+  <button id="helpBtn" class="help-button">Help</button>
+  </div>
+<div id="helpPopup" class="popup">
+  <div class="popup-content">
+    <span class="close">&times;</span>
+    <h3>Guide</h3>
+    <p>1. While putting board in bootloader mode, click connect and pick COM Port <br>
+    2. Input between 1 and 4 files and addresses (0x is included) <br>
+    3. Check settings and click flash <br>
+    4.1. Soft reset: Restart board with the restart button <br>
+    4.2. Hard reset: Disconnect the cable and reconnect after 5 seconds</p>
+    <h3>Common errors</h3>
+    <p>1. "The port is already open.""; Make sure nothing else is using the port. Reload the website. It is possible for a failed connection to "clog" the port.<br>
+    2. "Invalid address for file bootloader.bin"; You forgot to input an address.<br>
+    3. "Failed to connect with the device"; Make sure you are using correct COM port. Make sure the board is in bootloader mode.<br>
+    </p>
+  </div>
+</div>
+
+<div class="container-fullpage">
+<div class="box left">
+<h3>Settings</h3>
+<div class="select-container">
+  <label for="baudrateInput">Baudrate:</label>
+  <div class="select-wrapper" id="selectWrapper1">
+<select id="baudrateInput" name="baudrateInput">
+  <option value="" disabled>Select baudrate</option>
+  <option value="115200">115200</option>
+  <option value="128000">128000</option>
+  <option value="230400">230400</option>
+  <option value="256000">256000</option>
+  <option value="460800">460800</option>
+  <option value="921600" selected>921600</option>
+</select>
+</div>
+</div>
+<div class="select-container">
+  <label for="flashModeInput">Flash Mode:</label>
+  <div class="select-wrapper" id="selectWrapper2">
+  <select id="flashModeInput" name="baudrate">
+  <option value="" disabled>Select flash mode</option>
+  <option value="DIO" selected>DIO</option>
+  <option value="QIO">QIO</option>
+  <option value="QOUT">QOUT</option>
+  <option value="DOUT">DOUT</option>
+</select>
+</div>
+</div>
+<div class="select-container">
+  <label for="flashFreqInput">Flash Frequency:</label>
+  <div class="select-wrapper" id="selectWrapper3">
+  <select id="flashFreqInput" name="flashFreqInput">
+  <option value="" disabled>Select flash frequency</option>
+  <option value="20MHz">20MHz</option>
+  <option value="40MHz" selected>40MHz</option>
+  <option value="80MHz">80MHz</option>
+  <option value="120MHz">120MHz</option>
+</select>
+</div>
+</div>
+<div class="select-container">
+  <label for="flashSizeInput">Flash Size:</label>
+  <div class="select-wrapper" id="selectWrapper4">
+  <select id="flashSizeInput" name="flashSizeInput">
+  <option value="" disabled>Select flash size</option>
+  <option value="1MB" selected>1MB</option>
+  <option value="2MB">2MB</option>
+  <option value="4MB" selected>4MB</option>
+  <option value="8MB">8MB</option>
+  <option value="16MB">16MB</option>
+  <option value="32MB">32MB</option>
+</select>
+</div>
+</div>
+<div class="select-container">
+  <label for="eraseAll">Erase flash:</label>
+  <div class="select-wrapper" id="selectWrapper5">
+    <select id="eraseAllInput" name="eraseAllInput">
+      <option value="" disabled>Select erase mode</option>
+      <option value="true">true</option>
+      <option value="false" selected>false</option>
+    </select>
+  </div>
+</div>
+
+
+
+</div> <!--box end-->
+
+<div class="box middle">
+
+<!--FILE 1-->
+  <h3>Flash Files</h3>
+<div class="inputbox">
+  <div class="hex-input">
+   <span>0x</span><input type="text" id="addr1" placeholder="1000">
+  </div>
+<div class="filebox" data-state="empty">
+  <input class="file-input" id="file1" type="file" accept=".bin">
+  <label class="choose-btn" for="file1">Choose File</label>
+  <span class="file-name"></span>
+  <button type="button" class="clear-btn">&times;</button>
+</div>
+</div>
+
+<!--FILE 2-->
+<div class="inputbox">
+  <div class="hex-input">
+   <span>0x</span><input type="text" id="addr2" placeholder="8000">
+  </div>
+<div class="filebox" data-state="empty">
+  <input class="file-input" id="file2" type="file" accept=".bin">
+  <label class="choose-btn" for="file2">Choose File</label>
+  <span class="file-name"></span>
+  <button type="button" class="clear-btn">&times;</button>
+</div>
+</div>
+
+
+<!--FILE 3-->
+<div class="inputbox">
+  <div class="hex-input">
+   <span>0x</span><input type="text" id="addr3" placeholder="F000">
+  </div>
+<div class="filebox" data-state="empty">
+  <input class="file-input" id="file3" type="file" accept=".bin">
+  <label class="choose-btn" for="file3">Choose File</label>
+  <span class="file-name"></span>
+  <button type="button" class="clear-btn">&times;</button>
+</div>
+</div>
+
+<!--FILE 4-->
+<div class="inputbox">
+  <div class="hex-input">
+   <span>0x</span><input type="text" id="addr4" placeholder="20000">
+  </div>
+<div class="filebox" data-state="empty">
+  <input class="file-input" id="file4" type="file" accept=".bin">
+  <label class="choose-btn" for="file4">Choose File</label>
+  <span class="file-name"></span>
+  <button type="button" class="clear-btn">&times;</button>
+</div>
+</div>
+
+<div class="main-buttons">
+  <button id="connectBtn" class="connectBtn">Connect</button>
+  <button id="flashBtn" class="flashBtn" disabled>Flash</button>
+</div>
+</div> <!--box end-->
+
+
+<div class="box right">
+  <h3>Data Log</h3>
+  <div id="log"></div>
+</div> <!--box end-->
+
+</div> <!-- container-fullpage end-->
+
+<script type="module" src="./js/main.js"></script>
+<script src="./js/frontend.js"></script>
+<script src="./js/helpbutton.js"></script>
+
+</body>
+<footer>
+<div class="page_footer">Made with ESPTOOL-JS 0.5.7 by espressif</div>
+</footer>
+</html>

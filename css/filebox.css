@@ -1,0 +1,160 @@
+.inputbox {
+  display:flex;
+  position: relative;
+  align-items: center;
+  font-family: monospace;
+  justify-content: center;
+}
+
+.hex-input {
+  display: flex;
+  align-items: center;
+  background: #f2f2f2;
+  border: 1px solid #ccc;
+  border-right:none;
+  border-radius: 6px 0px 0px 6px;
+  padding: 5px 8px;
+  width: 25%;
+  margin-left:0px;
+  box-sizing: border-box; 
+  justify-content: flex-start; 
+  height:50px;
+}
+
+.hex-input span {
+  color: black;
+  font-family: monospace;
+  font-size:1em;
+  margin-right: 1px;
+}
+
+.hex-input input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: monospace;
+  font-size: 1em;
+ /* adjust */
+}
+
+.filebox {
+  display:flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  background: #f2f2f2;
+  border: 1px solid #ccc;
+  border-radius: 0px 6px 6px 0px;
+  padding: 6px 8px;
+  width: 80%;          /* adjust */
+  overflow: hidden;
+  height: 50px;
+}
+
+/* hide real input */
+.filebox .file-input {
+  display: none;
+}
+
+/* Choose File button */
+.choose-btn {
+box-shadow: 0px 0px 1px 1px rgba(0,0,0,0.05);
+  background-color: transparent;
+  border: solid 2px #51bf56;
+  color: #51bf56;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-size: 0.95em;
+  user-select: none;
+}
+
+.choose-btn:hover {
+  border-color: #3d8b40;
+  color:#3d8b40;
+}
+
+/* Filename styling */
+.file-name {
+  display: none;
+  flex: 1;
+  text-align: center;
+  color: #333;
+  font-size: 0.9em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Remove button (always visible) */
+.clear-btn {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: #888;
+  font-size: 1.2em;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  color: #333;
+}
+
+/* States */
+.filebox[data-state="empty"] .choose-btn { display: inline-block; }
+.filebox[data-state="empty"] .file-name { display: none; }
+
+.filebox[data-state="filled"] .choose-btn { display: none; }
+.filebox[data-state="filled"] .file-name { display: inline-block; }
+.filebox[data-state="filled"] .clear-btn {  color: #d33;   /* red */}
+.filebox[data-state="filled"] .clear-btn:hover {  color: #b00;   /* darker red on hover */}
+
+
+.main-buttons {
+  display: flex;
+  gap: 12px;              /* spacing between buttons */
+  margin-top: 16px;
+  justify-content: center; /* center buttons horizontally */
+}
+
+.main-buttons button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: monospace;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0px 0px 2px 2px rgba(0,0,0,0.1);
+}
+
+/* Connect button */
+.main-buttons .connectBtn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.main-buttons .connectBtn:hover {
+  box-shadow: 0 0px 3px 3px rgba(0,0,0,0.15);
+}
+
+/* Flash button */
+.main-buttons .flashBtn {
+  background-color: #007BFF;
+  color: white;
+}
+
+.main-buttons .flashBtn:hover {
+  box-shadow: 0 0px 3px 3px rgba(0,0,0,0.15);
+}
+
+/* Disabled state (for both buttons) */
+.main-buttons button:disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+}
